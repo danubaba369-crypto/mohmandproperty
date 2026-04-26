@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohmand Property Dealers | Premium Real Estate Hayatabad, Peshawar</title>
+    <meta name="description" content="Mohmand Property Dealers - Your trusted real estate partner in Hayatabad, Peshawar. Specializing in premium residential and commercial properties.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --primary-green: #004d40;
+            --accent-gold: #d4af37;
+            --deep-black: #050505;
+            --silver: #E5E5E5;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #FFFFFF;
+            --text-dim: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--deep-black);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Holographic Light Leaks */
+        .light-leak {
+            position: fixed;
+            width: 60vw;
+            height: 60vw;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .leak-1 {
+            background: radial-gradient(circle, var(--primary-green), transparent);
+            top: -20%;
+            right: -10%;
+        }
+
+        .leak-2 {
+            background: radial-gradient(circle, var(--silver), transparent);
+            bottom: -20%;
+            left: -10%;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.6);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-circle {
+            width: 60px;
+            height: 60px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .logo-circle img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+
+        .community-badge {
+            background: var(--primary-green);
+            border: 1px solid var(--accent-gold);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: pulse-border 2s infinite;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 30%, var(--silver) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text-dim);
+            max-width: 800px;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-main {
+            padding: 20px 50px;
+            background: var(--primary-green);
+            border: 1px solid var(--accent-gold);
+            color: white;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(0, 77, 64, 0.4);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-main:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 77, 64, 0.6);
+            background: var(--accent-gold);
+            color: var(--deep-black);
+        }
+
+        .pulse-btn {
+            animation: pulse-red 2s infinite;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            padding: 100px 5%;
+            background: rgba(255, 255, 255, 0.02);
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .impact-card {
+            padding: 3rem 2rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .impact-card h2 {
+            font-size: 3.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Services */
+        .services {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title .accent {
+            color: var(--accent-gold);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            transition: 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-gold);
+            transform: translateY(-10px);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 5%;
+            background: rgba(0, 77, 64, 0.03);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--deep-black);
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info h4 {
+            font-weight: 700;
+        }
+
+        .user-info span {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 5% 40px;
+            background: var(--deep-black);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-info h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+        }
+
+        .footer-info p {
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-gold);
+            transform: scale(1.2);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 35px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1001;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* Shorts Section */
+        .shorts-section {
+            padding: 100px 5%;
+            background: linear-gradient(to bottom, var(--deep-black), rgba(0, 77, 64, 0.05));
+        }
+
+        .shorts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            justify-items: center;
+        }
+
+        .short-card {
+            width: 100%;
+            max-width: 315px;
+            aspect-ratio: 9/16;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            transition: 0.4s;
+        }
+
+        .short-card:hover {
+            border-color: var(--accent-gold);
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .short-card iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Featured Listings */
+        .listings-section {
+            padding: 100px 5%;
+            background: var(--deep-black);
+        }
+
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .listing-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .listing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+        }
+
+        .listing-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .listing-content {
+            padding: 2rem;
+        }
+
+        .listing-tag {
+            background: var(--accent-gold);
+            color: var(--deep-black);
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .listing-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            margin: 1rem 0;
+        }
+
+        .listing-details {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        /* Animations */
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        @keyframes pulse-border {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0.8; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 5%;
+            }
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            .brand-name {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="light-leak leak-1"></div>
+    <div class="light-leak leak-2"></div>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-circle">
+                <img src="logo.png" alt="Mohmand Property Dealers Logo">
+            </div>
+            <div class="brand-name">MOHMAND PROPERTY DEALERS</div>
+        </div>
+        <div class="community-badge">
+            <i class="fas fa-certificate"></i>
+            <span>VERIFIED AGENT</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 class="gsap-hero">Your Gateway to <span style="color: var(--accent-gold);">Premium</span><br>Real Estate</h1>
+        <p class="gsap-hero">Excellence in property dealing across Hayatabad and Peshawar. We connect you with your dream home and high-yield investment opportunities.</p>
+        <a href="https://wa.me/923359003190?text=Assalam%20o%20Alaikum%20Mohmand%20Property%20Dealers%2C%20I%20am%20interested%20in%20your%20services." class="cta-main pulse-btn gsap-hero">Contact Us</a>
+    </section>
+
+    <section class="impact-section">
+        <div class="section-title">
+            <h2>The <span class="accent">Authority</span> in Real Estate</h2>
+            <p>Unmatched trust with a massive global community.</p>
+        </div>
+        <div class="impact-grid">
+            <div class="impact-card gsap-reveal">
+                <h2 class="counter">15+</h2>
+                <p><i class="fas fa-calendar-alt"></i> Years of Trust</p>
+            </div>
+            <div class="impact-card gsap-reveal">
+                <h2 class="counter">500+</h2>
+                <p><i class="fas fa-home"></i> Properties Sold</p>
+            </div>
+            <div class="impact-card gsap-reveal">
+                <h2 class="counter">100%</h2>
+                <p><i class="fas fa-check-circle"></i> Verified Listings</p>
+            </div>
+            <div class="impact-card gsap-reveal">
+                <h2 class="counter">4.9★</h2>
+                <p><i class="fab fa-google"></i> Client Rating</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="listings-section">
+        <div class="section-title">
+            <h2>Exclusive <span class="accent">Listings</span> in Hayatabad</h2>
+            <p>Premium residential opportunities in Peshawar's most sought-after sectors.</p>
+        </div>
+        <div class="listings-grid">
+            <div class="listing-card gsap-reveal">
+                <img src="five_marla_house.png" alt="5 Marla House" class="listing-img">
+                <div class="listing-content">
+                    <span class="listing-tag">FOR SALE</span>
+                    <h3>Modern 5 Marla Designer Villa</h3>
+                    <p>Phase 6, Hayatabad - Peshawar</p>
+                    <div class="listing-price">PKR 2.45 Crore</div>
+                    <div class="listing-details">
+                        <span><i class="fas fa-bed"></i> 3 Beds</span>
+                        <span><i class="fas fa-bath"></i> 4 Baths</span>
+                    </div>
+                </div>
+            </div>
+            <div class="listing-card gsap-reveal">
+                <img src="ten_marla_house.png" alt="10 Marla House" class="listing-img">
+                <div class="listing-content">
+                    <span class="listing-tag">FOR SALE</span>
+                    <h3>Luxury 10 Marla Family Home</h3>
+                    <p>Phase 2, Hayatabad - Peshawar</p>
+                    <div class="listing-price">PKR 5.15 Crore</div>
+                    <div class="listing-details">
+                        <span><i class="fas fa-bed"></i> 5 Beds</span>
+                        <span><i class="fas fa-bath"></i> 6 Baths</span>
+                    </div>
+                </div>
+            </div>
+            <div class="listing-card gsap-reveal">
+                <img src="one_kanal_house.png" alt="1 Kanal House" class="listing-img">
+                <div class="listing-content">
+                    <span class="listing-tag">FOR SALE</span>
+                    <h3>Executive 1 Kanal Mansion</h3>
+                    <p>Phase 1, Hayatabad - Peshawar</p>
+                    <div class="listing-price">PKR 9.75 Crore</div>
+                    <div class="listing-details">
+                        <span><i class="fas fa-bed"></i> 6 Beds</span>
+                        <span><i class="fas fa-bath"></i> 8 Baths</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="shorts-section">
+        <div class="section-title">
+            <h2>Featured <span class="accent">Projects</span></h2>
+            <p>Experience our world-class construction and design live.</p>
+        </div>
+        <div class="shorts-grid">
+            <div class="short-card gsap-reveal">
+                <iframe src="https://www.youtube-nocookie.com/embed/nqIqLiGDAJU?rel=0&modestbranding=1" title="YouTube Short" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="short-card gsap-reveal">
+                <iframe src="https://www.youtube-nocookie.com/embed/h2t7tvMjREI?rel=0&modestbranding=1" title="YouTube Short" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="short-card gsap-reveal">
+                <iframe src="https://www.youtube-nocookie.com/embed/zfkaqRX-h5A?rel=0&modestbranding=1" title="YouTube Short" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="section-title">
+            <h2>Expert <span class="accent">Services</span></h2>
+            <p>Transparent dealings, premium property management.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card gsap-reveal">
+                <i class="fas fa-handshake"></i>
+                <h3>Property Sale & Purchase</h3>
+                <p>Specializing in residential and commercial plots across Hayatabad and New Peshawar City.</p>
+            </div>
+            <div class="service-card gsap-reveal">
+                <i class="fas fa-chart-line"></i>
+                <h3>Investment Consulting</h3>
+                <p>Expert advice on high-ROI property investments in Peshawar's emerging markets.</p>
+            </div>
+            <div class="service-card gsap-reveal">
+                <i class="fas fa-key"></i>
+                <h3>Rental Management</h3>
+                <p>Comprehensive rental services for premium houses and commercial spaces in Phase 1-7.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="section-title">
+            <h2>Client <span class="accent">Feedback</span></h2>
+            <p>Trusted by the community in Peshawar.</p>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card gsap-reveal">
+                <p>"Best property dealers in Hayatabad. They helped me find a beautiful house in Phase 2 at a very reasonable price. Highly professional team."</p>
+                <div class="user-info">
+                    <i class="fas fa-user-circle" style="color: var(--accent-gold); font-size: 2.5rem;"></i>
+                    <div>
+                        <h4>Kashif Khan</h4>
+                        <span><i class="fas fa-star" style="color: #FFD700;"></i> 5.0 Rating</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card gsap-reveal">
+                <p>"Very transparent and honest. Mr. Mohmand personally looks into the details. Highly recommended for any property investment in Peshawar."</p>
+                <div class="user-info">
+                    <i class="fas fa-user-circle" style="color: var(--accent-gold); font-size: 2.5rem;"></i>
+                    <div>
+                        <h4>Zubair Ahmed</h4>
+                        <span><i class="fas fa-star" style="color: #FFD700;"></i> 5.0 Rating</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card gsap-reveal">
+                <p>"Excellent service. They made the whole process of buying a plot so smooth and stress-free. The best in the business."</p>
+                <div class="user-info">
+                    <i class="fas fa-user-circle" style="color: var(--accent-gold); font-size: 2.5rem;"></i>
+                    <div>
+                        <h4>Saba Gul</h4>
+                        <span><i class="fas fa-star" style="color: #FFD700;"></i> 5.0 Rating</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="https://www.google.com/search?q=Mohmand+Property+Dealers&rlz=1C5CHFA_enPK1093PK1093&oq=Mohmand+Property+Dealers&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIICAEQABgWGB4yBwgCEAAY7wUyBwgDEAAY7wUyBwgEEAAY7wUyBwgFEAAY7wXSAQc3NTRqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8#sv=CAESzQEKuQEStgEKd0FNbjMteVJpdkxnUVUwY05ueDlfQm1waDFQMWtFZWVESzRvQlA1dlVXU1FseDlCdHVwbWxpZTB6VG1ORGJaSkoxSFQ2b3ZUREVjWE1qdGtsbl9DRW9zTFhMSEpLanFCaVd0LTN6VXZ0Zm80TDdxUEdWMS1obXVBEhdjOXZ0YWVmUkZmYnJoYklQNVlxajhRWRoiQUpLTEZtTHJOakNrNmpMNGZRUGY5d19iNFR2eHo0Q0l6URIEODA1MRoBMyoAMAA4AUAAGAAggZnZ3QZKAhAC" target="_blank" class="cta-main" style="font-size: 1rem; padding: 12px 30px;">View More Google Reviews</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>MOHMAND PROPERTY DEALERS</h3>
+                <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Office # 3-4, New Bilal Market, Phase 1, Hayatabad, Peshawar, Pakistan, 25000.</p>
+                <p><i class="fas fa-phone" style="margin-right: 10px;"></i> 0335 9003190</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/mohmandpropertydealers/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-cta">
+                <a href="https://wa.me/923359003190?text=Assalam%20o%20Alaikum%20Mohmand%20Property%20Dealers%2C%20I%20am%20interested%20in%20your%20services." class="cta-main pulse-btn" style="display: inline-block;">Consult with Us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Mohmand Property Dealers. All Rights Reserved. Peshawar's Trusted Property Partner.
+        </div>
+    </footer>
+
+    <a href="https://wa.me/923359003190?text=Assalam%20o%20Alaikum%20Mohmand%20Property%20Dealers%2C%20I%20am%20interested%20in%20your%20services." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animations
+        gsap.from(".gsap-hero", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out"
+        });
+
+        // Section Reveals
+        gsap.utils.toArray(".gsap-reveal").forEach(el => {
+            gsap.from(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 85%",
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+        });
+
+        // Header Background Change on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '0.8rem 5%';
+            } else {
+                header.style.padding = '1.5rem 5%';
+            }
+        });
+    </script>
+</body>
+</html>
